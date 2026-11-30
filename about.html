@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About me · Lukas Schreyögg</title>
+<meta name="description" content="Who I am, why physics, and where I want to go.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+@keyframes fadeUp{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes steam{from{transform:translateY(6px);opacity:0}50%{opacity:.9}to{transform:translateY(-12px);opacity:0}}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-26px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes golf{0%{transform:translate(0,0);opacity:1}45%{transform:translate(14px,-22px)}85%{transform:translate(27px,-2px);opacity:1}100%{transform:translate(28px,0);opacity:0}}
+.fade{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) both}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px}
+.hob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:820px){.row{grid-template-columns:minmax(0,1fr);gap:8px}.hob{grid-template-columns:minmax(0,1fr)}}
+.tile{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s ease,background-color .6s}
+.tile:hover{transform:translateY(-6px);box-shadow:0 20px 40px -22px rgba(58,29,11,.55);background-color:#F6CDB1!important}
+.ani{animation-play-state:paused!important}.tile:hover .ani{animation-play-state:running!important}
+.a-steam{animation:steam 1.6s ease-out infinite}.a-bounce{animation:bounce .45s cubic-bezier(.3,.7,.5,1) infinite alternate}.a-spin{animation:spin 1s linear infinite}.a-golf{animation:golf 1.3s cubic-bezier(.3,.6,.6,1) infinite}
+.btn{transition:transform .4s cubic-bezier(.2,.8,.2,1)}.btn:hover{transform:translateY(-3px)}
+.knob{transition:left .45s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.ani,.fade{animation:none!important}}
+</style>
+<style>
+.locked{cursor:default;border:1.5px dashed currentColor!important;opacity:.6;filter:saturate(.55)}
+.locked .ani{animation:none!important}
+</style>
+</head>
+<body>
+<template id="dc-template">
+<div style="min-height: 100vh; background: #FBF1EA; color: #1D1D1B; font-family: Inter, system-ui, sans-serif; line-height: 1.65">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 28px">
+
+<header style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0">
+<a href="index.html" style="font-family: Newsreader, Georgia, serif; font-size: 20px">← Lukas Schreyögg</a>
+<div style="display: flex; align-items: center; gap: 12px">
+<button type="button" onClick="{{toggleLang}}" aria-label="{{t.langLabel}}" style="position: relative; width: 96px; height: 44px; border-radius: 999px; border: 1px solid rgba(29,29,27,.2); background: rgba(255,255,255,.6); cursor: pointer; padding: 0; font-family: Inter, system-ui, sans-serif">
+<span class="knob" aria-hidden="true" style="position: absolute; top: 3px; left: {{knobLeft}}; width: 44px; height: 36px; border-radius: 999px; background: #1D1D1B"></span>
+<span style="position: absolute; left: 0; top: 0; width: 48px; height: 42px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: {{enColor}}; transition: color .45s">EN</span>
+<span style="position: absolute; right: 0; top: 0; width: 48px; height: 42px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: {{deColor}}; transition: color .45s">DE</span>
+</button>
+<a data-cv href="cv.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; height: 44px; box-sizing: border-box; padding: 0 22px; border-radius: 999px; background: #1D1D1B; color: #FFFFFF; font-size: 14px; font-weight: 500">{{t.cv}}</a>
+</div>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 36px; padding: 40px 0 56px">
+<div class="fade" style="flex: 1 1 440px; min-width: 0; max-width: 560px">
+<p style="margin: 0 0 16px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #9A4A1E; font-weight: 600">{{t.kicker}}</p>
+<h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 76px; line-height: 1; letter-spacing: -0.02em">{{t.title}}</h1>
+<p style="margin: 24px 0 0; font-size: 19px; color: #2C2A26">{{t.lede}}</p>
+</div>
+<figure class="fade" style="flex: 0 1 460px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; animation-delay: .15s">
+<svg width="460" height="300" viewBox="0 0 460 300" role="img" aria-label="{{t.skyLabel}}" onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{up}}" style="width: 100%; height: auto; border-radius: 28px; touch-action: none; cursor: {{cursor}}; user-select: none">
+<defs>
+<linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="{{skyTop}}"></stop><stop offset="100%" stop-color="{{skyLow}}"></stop></linearGradient>
+<clipPath id="card"><rect x="0" y="0" width="460" height="300" rx="28"></rect></clipPath>
+</defs>
+<g clip-path="url(#card)">
+<rect x="0" y="0" width="460" height="300" fill="url(#skyG)"></rect>
+<path d="M 60 250 A 170 170 0 0 1 400 250" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="0 9" stroke-linecap="round"></path>
+<circle cx="{{sunX}}" cy="{{sunY}}" r="{{haloR}}" fill="{{sunColor}}" fill-opacity="0.25"></circle>
+<circle cx="{{sunX}}" cy="{{sunY}}" r="17" fill="{{sunColor}}"></circle>
+<path d="M -20 300 L -20 252 Q 230 236 480 252 L 480 300 Z" fill="#3A1D0B"></path>
+<circle cx="230" cy="221" r="5.5" fill="#3A1D0B"></circle>
+<rect x="225" y="228" width="10" height="16" rx="5" fill="#3A1D0B"></rect>
+</g>
+</svg>
+<figcaption style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 13px; color: #2C2A26">
+<span style="font-weight: 500">{{t.drag}}</span>
+<span style="font-variant-numeric: tabular-nums">{{t.elev}} {{elev}}° · {{t.airmass}} {{airmass}}</span>
+</figcaption>
+</figure>
+</section>
+
+<section style="border-top: 1px solid rgba(58,29,11,.15)">
+<sc-for list="{{blocks}}" as="b" hint-placeholder-count="3">
+<div class="row" style="padding: 44px 0; border-bottom: 1px solid rgba(58,29,11,.15)">
+<div>
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #9A4A1E">{{b.num}}</p>
+<h2 style="margin: 4px 0 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.15">{{b.title}}</h2>
+</div>
+<p style="margin: 0; font-size: 18px; color: #2C2A26; max-width: 700px">{{b.text}}</p>
+</div>
+</sc-for>
+</section>
+
+<section style="padding: 44px 0">
+<div class="row">
+<div>
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #9A4A1E">04</p>
+<h2 style="margin: 4px 0 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.15">{{t.outside}}</h2>
+</div>
+<div class="hob">
+<div class="tile" style="display: flex; align-items: center; gap: 16px; padding: 22px; border-radius: 24px; background: #FFFFFF">
+<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><g fill="none" stroke="#9A4A1E" stroke-width="2.5" stroke-linecap="round"><path class="ani a-steam" d="M20 20 q-3 -5 0 -10"></path><path class="ani a-steam" d="M28 20 q-3 -5 0 -10" style="animation-delay: .5s"></path><path class="ani a-steam" d="M36 20 q-3 -5 0 -10" style="animation-delay: 1s"></path></g><path d="M10 28 H46 V34 A10 10 0 0 1 36 44 H20 A10 10 0 0 1 10 34 Z" fill="#E58A55"></path><path d="M46 31 H54" stroke="#3A1D0B" stroke-width="3" stroke-linecap="round"></path></svg>
+<span style="font-family: Newsreader, Georgia, serif; font-size: 24px">{{t.cook}}</span>
+</div>
+<div class="tile" style="display: flex; align-items: center; gap: 16px; padding: 22px; border-radius: 24px; background: #FFFFFF">
+<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle class="ani a-bounce" cx="18" cy="38" r="6.5" fill="#D7E35A" stroke="#3A1D0B" stroke-width="1.5"></circle><path d="M42 47 V14" stroke="#3A1D0B" stroke-width="2" stroke-linecap="round"></path><path d="M42 14 L52 18 L42 22 Z" fill="#E58A55"></path><ellipse cx="42" cy="48" rx="5" ry="2" fill="#3A1D0B"></ellipse><path d="M4 50 H52" stroke="#3A1D0B" stroke-width="3" stroke-linecap="round"></path></svg>
+<span style="font-family: Newsreader, Georgia, serif; font-size: 24px">{{t.padel}}</span>
+</div>
+<div class="tile" style="display: flex; align-items: center; gap: 16px; padding: 22px; border-radius: 24px; background: #FFFFFF">
+<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><g transform="translate(28 28)"><circle r="20" fill="none" stroke="#3A1D0B" stroke-width="3"></circle><g class="ani a-spin"><path d="M0 -20 V20 M-20 0 H20 M-14 -14 L14 14 M-14 14 L14 -14" stroke="#9A4A1E" stroke-width="1.5"></path></g><circle r="3.5" fill="#3A1D0B"></circle></g></svg>
+<span style="font-family: Newsreader, Georgia, serif; font-size: 24px">{{t.tri}}</span>
+</div>
+</div>
+</div>
+</section>
+
+<section style="margin: 16px 0 64px; padding: 44px; border-radius: 32px; background: #E58A55; color: #3A1D0B; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<div style="flex: 1 1 460px; min-width: 0">
+<h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1">{{t.ctaTitle}}</h2>
+<p style="margin: 12px 0 0; font-size: 17px; color: #4A250E; max-width: 560px">{{t.ctaText}}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn" href="mailto:lukas.schreyoegg@tum.de" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: #3A1D0B; color: #FFFFFF; font-weight: 500; font-size: 15px">{{t.mail}}</a>
+<a class="btn" data-cv href="cv.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; border: 1.5px solid #3A1D0B; font-weight: 500; font-size: 15px">{{t.cv}}</a>
+</div>
+</section>
+
+<footer style="display: flex; justify-content: flex-end; gap: 20px; padding: 24px 0 36px; border-top: 1px solid rgba(29,29,27,.1); font-size: 13px">
+<a href="https://github.com/LukasSchreyoegg" style="text-decoration: underline">GitHub</a>
+<a href="mailto:lukas.schreyoegg@tum.de" style="text-decoration: underline">lukas.schreyoegg@tum.de</a>
+</footer>
+
+</div>
+</div>
+</template>
+<div id="dc-root"></div>
+<noscript><p style="font-family:system-ui,sans-serif;padding:24px">This site needs JavaScript. Contact: <a href="mailto:lukas.schreyoegg@tum.de">lukas.schreyoegg@tum.de</a></p></noscript>
+<script src="config.js"></script>
+<script src="dc.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const de = (this.state.lang || 'en') === 'de';
+    const phi = this.state.phi ?? 0.95;
+    const drag = !!this.state.drag;
+    const h = Math.min(phi, Math.PI - phi);
+    const z = 90 - h * 180 / Math.PI;
+    const m = 1 / (Math.cos(z * Math.PI / 180) + 0.50572 * Math.pow(96.07995 - z, -1.6364));
+    const tau = [0.65, 0.55, 0.45].map((l) => 0.0088 * Math.pow(l, -4.05));
+    const oz = [0.025, 0.03, 0.003];
+    const T = tau.map((t, i) => Math.exp(-(t + oz[i]) * m));
+    const sky = tau.map((t, i) => t * Math.exp(-(t / 2 + oz[i]) * m));
+    const norm = (v) => { const mx = Math.max(...v); return v.map((x) => x / mx); };
+    const hex = (v, b) => '#' + v.map((x) => Math.round(255 * Math.pow(Math.max(0, Math.min(1, x * b)), 1 / 2.2)).toString(16).padStart(2, '0')).join('');
+    const bright = 0.3 + 0.7 * Math.min(1, 3 * Math.sin(h) + 0.15);
+    const sn = norm(sky), tn = norm(T);
+    const R = 170, cx = 230, cy = 250;
+    const fromPointer = (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = (e.clientX - r.left) * 460 / r.width, y = (e.clientY - r.top) * 300 / r.height;
+      let a = Math.atan2(cy - y, x - cx);
+      if (a < 0) a = x > cx ? 0 : Math.PI;
+      this.setState({ phi: Math.max(0.01, Math.min(Math.PI - 0.01, a)) });
+    };
+    const t = de ? {
+      kicker: 'Über mich', title: 'Ich verstehe gern.',
+      lede: 'Nicht nur, dass etwas funktioniert, sondern warum. Das treibt mich an, in der Physik und überall sonst.',
+      skyLabel: 'Himmel mit ziehbarer Sonne; die Farben folgen aus der Rayleigh-Streuung', drag: 'Sonne ziehen: Warum ist der Himmel blau und die Abendsonne rot?',
+      elev: 'Sonnenhöhe', airmass: 'Luftmasse',
+      outside: 'Außerhalb der Physik', cook: 'Kochen', padel: 'Padel & Golf', golf: 'Golf', tri: 'Triathlon',
+      ctaTitle: 'Lassen Sie uns sprechen.', ctaText: 'Wenn Sie an Fusion, Quantentechnologie, Halbleitern oder Biophysik forschen und Platz für einen motivierten Studenten haben, freue ich mich über eine Nachricht.',
+      mail: 'Mail schreiben', cv: 'Lebenslauf', langLabel: 'Sprache auf Englisch umstellen'
+    } : {
+      kicker: 'About me', title: 'I like to understand.',
+      lede: 'Not just that something works, but why. That is what drives me, in physics and everywhere else.',
+      skyLabel: 'Sky with a draggable sun; the colours follow from Rayleigh scattering', drag: 'Drag the sun: why is the sky blue and the evening sun red?',
+      elev: 'Sun elevation', airmass: 'Air mass',
+      outside: 'Outside physics', cook: 'Cooking', padel: 'Padel & golf', golf: 'Golf', tri: 'Triathlon',
+      ctaTitle: 'Let’s talk.', ctaText: 'If you work on fusion, quantum technology, semiconductors or biophysics and have room for a motivated student, I would love to hear from you.',
+      mail: 'Write me', cv: 'CV', langLabel: 'Switch language to German'
+    };
+    const blocks = de ? [
+      { num: '01', title: 'Wer ich bin', text: 'Ich bin Lukas, aufgewachsen in Friedrichshafen am Bodensee, heute zu Hause in München. Am wohlsten fühle ich mich, wenn ich etwas herausfinde: in der Vorlesung, in der Küche oder auf einer langen Trainingsrunde. Zahlen haben mich früh gepackt: Sechs Jahre war ich im Mathematik-Exzellenzprogramm Baden-Württemberg und habe einen 2. Preis im Landeswettbewerb Mathematik gewonnen. Vor dem Studium wollte ich wissen, wie Wirtschaft funktioniert, und habe in Wirtschaftsprüfung, Risikomanagement und Immobilien gearbeitet und ein kleines eigenes Unternehmen geführt. Dabei habe ich gelernt, Struktur in meine Arbeit zu bringen. Seit 2025 studiere ich Physik an der TU München.' },
+      { num: '02', title: 'Warum Physik', text: 'Angefangen hat es mit Alltagsphänomenen: warum der Himmel blau ist, warum die Luft über einem Grill flimmert. Als ich anfing, solchen Fragen nachzugehen, landete ich immer am selben Ort: bei den Grundlagen der Physik. Physik ist unser Versuch, ein stimmiges Bild der Welt zu bauen, in der wir leben, vom Sonnenuntergang bis zu den Atomen in meiner Hand. Sie ist die Basis, auf der alles andere steht. Mich fasziniert ihre Logik: wie man ein Problem angeht und Schritt für Schritt von einer Vermutung zu einer Erklärung kommt.' },
+      { num: '03', title: 'Wohin ich will', text: 'Ich will Experimentalphysiker werden. Am meisten interessieren mich Fusion, Quantentechnologie, Halbleiter und Biophysik. Am liebsten würde ich in jedes Gebiet hineinschauen. Weil das nicht geht, will ich früh sehen, wie Forschung im Alltag aussieht und welchem Thema ich meine Zeit widmen will. Gerade baue ich Visualisierungen und meine ersten Experimente und suche erste Erfahrung und Einblicke in echte Forschung.' }
+    ] : [
+      { num: '01', title: 'Who I am', text: 'I am Lukas. I grew up in Friedrichshafen on Lake Constance and now call Munich home. Figuring things out is what makes me happiest: in a lecture, in the kitchen or on a long training ride. Numbers caught me early: I spent six years in the mathematics excellence programme of Baden-Württemberg and won a 2nd prize in the state mathematics competition. Before university I wanted to know how business works, so I worked in audit, risk management and real estate and ran a small business of my own. Along the way I learned to bring structure to my work. Since 2025 I have been studying physics at TU Munich.' },
+      { num: '02', title: 'Why physics', text: 'It started with everyday phenomena: why the sky is blue, why the air shimmers above a grill. As I started following questions like these, I always ended up in the same place: the basics of physics. Physics is our attempt to build a consistent picture of the world we live in, from a sunset to the atoms in my hand. It is the foundation everything else rests on. What fascinates me is its logic: how you approach a problem and get, step by step, from a guess to an explanation.' },
+      { num: '03', title: 'Where I want to be', text: 'I want to become an experimental physicist. The fields I am most curious about are fusion, quantum technology, semiconductors and biophysics. I would love to look into every one of them. Since that is impossible, I want to see early what research looks like day to day and which topic I want to dedicate my time to. Right now I am building visualizations and my first experiments, and I am looking for first experience and insight into real research.' }
+    ];
+    return {
+      t, blocks,
+      skyTop: hex(sn, bright * 0.8), skyLow: hex(sn.map((s, i) => 0.55 * s + 0.45 * tn[i]), bright),
+      sunColor: hex(tn, 1), sunX: (cx + R * Math.cos(phi)).toFixed(1), sunY: (cy - R * Math.sin(phi)).toFixed(1),
+      haloR: drag ? 34 : 28, cursor: drag ? 'grabbing' : 'grab',
+      elev: Math.round(h * 180 / Math.PI), airmass: m.toFixed(1),
+      down: (e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} this.setState({ drag: true }); fromPointer(e); },
+      move: (e) => { if (this.state.drag) fromPointer(e); },
+      up: () => this.setState({ drag: false }),
+      knobLeft: de ? '49px' : '3px',
+      enColor: de ? '#1D1D1B' : '#FFFFFF',
+      deColor: de ? '#FFFFFF' : '#1D1D1B',
+      toggleLang: () => this.setState({ lang: de ? 'en' : 'de' })
+    };
+  }
+}
+DC.mount(Component, {});
+</script>
+</body>
+</html>

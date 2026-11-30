@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lukas Schreyögg</title>
+<meta name="description" content="Physics student at TU Munich. About me, simulators and physics visualizations.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+@keyframes fadeUp{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes write{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@keyframes swing{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.fade{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) both}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:860px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s ease}
+.tile:hover,.tile:focus-visible{transform:translateY(-8px) scale(1.015);box-shadow:0 26px 50px -22px rgba(20,30,60,.55)}
+.tile:focus-visible{outline:3px solid #1D1D1B;outline-offset:4px}
+.ani{animation-play-state:paused!important}.tile:hover .ani,.tile:focus-visible .ani{animation-play-state:running!important}
+.a-orbit{animation:spin 3s linear infinite}.a-write{stroke-dasharray:60;animation:write 1.4s ease-in-out infinite alternate}.a-swing{transform-origin:65px 14px;animation:swing 1.1s ease-in-out infinite alternate}
+.arrow{display:inline-block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.tile:hover .arrow{transform:translateX(10px)}
+.knob{transition:left .45s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.ani,.fade{animation:none!important}}
+</style>
+<style>
+.locked{cursor:default;border:1.5px dashed currentColor!important;opacity:.6;filter:saturate(.55)}
+.locked .ani{animation:none!important}
+</style>
+</head>
+<body>
+<template id="dc-template">
+<div style="min-height: 100vh; background: {{bg}}; transition: background-color .7s ease; color: #1D1D1B; font-family: Inter, system-ui, sans-serif; line-height: 1.6">
+<div style="max-width: 1120px; min-height: 100vh; box-sizing: border-box; margin: 0 auto; padding: 0 28px; display: flex; flex-direction: column">
+
+<header style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0">
+<a href="#top" style="font-family: Newsreader, Georgia, serif; font-size: 20px">Lukas Schreyögg</a>
+<div style="display: flex; align-items: center; gap: 12px">
+<button type="button" onClick="{{toggleLang}}" aria-label="{{t.langLabel}}" style="position: relative; width: 96px; height: 44px; border-radius: 999px; border: 1px solid rgba(29,29,27,.2); background: rgba(255,255,255,.6); cursor: pointer; padding: 0; font-family: Inter, system-ui, sans-serif">
+<span class="knob" aria-hidden="true" style="position: absolute; top: 3px; left: {{knobLeft}}; width: 44px; height: 36px; border-radius: 999px; background: #1D1D1B"></span>
+<span style="position: absolute; left: 0; top: 0; width: 48px; height: 42px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: {{enColor}}; transition: color .45s">EN</span>
+<span style="position: absolute; right: 0; top: 0; width: 48px; height: 42px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: {{deColor}}; transition: color .45s">DE</span>
+</button>
+<a data-cv href="cv.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; height: 44px; box-sizing: border-box; padding: 0 22px; border-radius: 999px; background: #1D1D1B; color: #FFFFFF; font-size: 14px; font-weight: 500">{{t.cv}}</a>
+</div>
+</header>
+
+<section id="top" class="fade" style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding: 20px 0 32px">
+<div style="flex: 1 1 520px; min-width: 0; max-width: 680px">
+<h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 64px; line-height: 1; letter-spacing: -0.02em">{{t.hi}}</h1>
+<p style="margin: 20px 0 0; font-size: 19px; color: #2C2A26">{{t.p1}}</p>
+<p style="margin: 12px 0 0; font-size: 16px; color: #45423C">{{t.p2}}</p>
+<p style="margin: 12px 0 0; font-size: 16px; color: #45423C">{{t.p3}}</p>
+</div>
+<div style="flex: 0 1 240px; display: flex; justify-content: center">
+<img src="img/lukas.jpg" alt="Lukas Schreyögg at Lake Lugano" width="200" height="200" style="width: 200px; height: 200px; border-radius: 999px; object-fit: cover; display: block; box-shadow: 0 0 0 6px rgba(255,255,255,.7)">
+</div>
+</section>
+
+<nav class="tiles" aria-label="{{t.navLabel}}" style="padding-bottom: 24px; flex: 1 0 auto">
+
+<a class="tile fade" href="about.html" onMouseEnter="{{enterAbout}}" onMouseLeave="{{leave}}" onFocus="{{enterAbout}}" onBlur="{{leave}}" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: clamp(230px, calc(100vh - 590px), 330px); box-sizing: border-box; padding: 28px; border-radius: 32px; background: #E58A55; color: #3A1D0B; animation-delay: .15s">
+<svg width="92" height="92" viewBox="0 0 120 120" aria-hidden="true">
+<circle cx="60" cy="60" r="44" fill="none" stroke="#3A1D0B" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="0 8" stroke-linecap="round"></circle>
+<circle cx="60" cy="46" r="11" fill="#3A1D0B"></circle>
+<rect x="45" y="61" width="30" height="34" rx="15" fill="#3A1D0B"></rect>
+<g transform="translate(60 60)"><g class="ani a-orbit"><circle cx="44" cy="0" r="6" fill="#FFF3DF"></circle><circle cx="-22" cy="38" r="4.5" fill="#FFF3DF"></circle><circle cx="-22" cy="-38" r="4.5" fill="#FFF3DF"></circle></g></g>
+</svg>
+<span style="display: block">
+<span style="display: block; font-family: Newsreader, Georgia, serif; font-size: 36px; line-height: 1.05">{{t.about}}</span>
+<span style="display: block; margin-top: 10px; font-size: 15px; color: #4A250E">{{t.aboutSub}}</span>
+<span style="display: block; margin-top: 20px; font-size: 15px; font-weight: 500">{{t.read}} <span class="arrow" aria-hidden="true">→</span></span>
+</span>
+</a>
+
+<sc-if value="{{notesOnline}}" hint-placeholder-val="{{ false }}">
+<a class="tile fade" href="notes.html" onMouseEnter="{{enterNotes}}" onMouseLeave="{{leave}}" onFocus="{{enterNotes}}" onBlur="{{leave}}" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: clamp(230px, calc(100vh - 590px), 330px); box-sizing: border-box; padding: 28px; border-radius: 32px; background: #3F7A4E; color: #FFFFFF; animation-delay: .27s">
+<svg width="92" height="92" viewBox="0 0 120 120" aria-hidden="true">
+<rect x="26" y="12" width="68" height="96" rx="14" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="2.5"></rect>
+<g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round">
+<path class="ani a-write" d="M40 38 H80"></path><path class="ani a-write" d="M40 54 H80" style="animation-delay: .2s"></path><path class="ani a-write" d="M40 70 H66" style="animation-delay: .4s"></path>
+</g>
+<text x="68" y="96" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="26" fill="#FFFFFF">∫</text>
+</svg>
+<span style="display: block">
+<span style="display: block; font-family: Newsreader, Georgia, serif; font-size: 36px; line-height: 1.05">{{t.notes}}</span>
+<span style="display: block; margin-top: 10px; font-size: 15px; color: #FFFFFF">{{t.notesSub}}</span>
+<span style="display: block; margin-top: 20px; font-size: 15px; font-weight: 500">{{t.openN}} <span class="arrow" aria-hidden="true">→</span></span>
+</span>
+</a>
+</sc-if>
+<sc-if value="{{notesSoon}}" hint-placeholder-val="{{ true }}">
+<div class="fade" aria-disabled="true" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: clamp(230px, calc(100vh - 590px), 330px); box-sizing: border-box; padding: 28px; border-radius: 32px; background: #DDEBDF; border: 1.5px dashed #5E9C6A; color: #1F4529; animation-delay: .27s">
+<span style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<svg width="92" height="92" viewBox="0 0 120 120" aria-hidden="true" style="opacity: .55">
+<rect x="26" y="12" width="68" height="96" rx="14" fill="none" stroke="#2F6B3E" stroke-width="2.5"></rect>
+<path d="M40 38 H80 M40 54 H80 M40 70 H66" stroke="#2F6B3E" stroke-width="3" stroke-linecap="round"></path>
+</svg>
+<span style="display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #FFFFFF; color: #2F6B3E">{{t.soon}}</span>
+</span>
+<span style="display: block">
+<span style="display: block; font-family: Newsreader, Georgia, serif; font-size: 36px; line-height: 1.05">{{t.notes}}</span>
+<span style="display: block; margin-top: 10px; font-size: 15px">{{t.notesSub}}</span>
+</span>
+</div>
+</sc-if>
+
+<a class="tile fade" href="projects.html" onMouseEnter="{{enterProj}}" onMouseLeave="{{leave}}" onFocus="{{enterProj}}" onBlur="{{leave}}" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: clamp(230px, calc(100vh - 590px), 330px); box-sizing: border-box; padding: 28px; border-radius: 32px; background: #2E4F8F; color: #FFFFFF; animation-delay: .39s">
+<svg width="92" height="92" viewBox="0 0 120 120" aria-hidden="true">
+<path d="M22 100 A90 90 0 0 0 108 100" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5" stroke-dasharray="0 8" stroke-linecap="round"></path>
+<line x1="40" y1="14" x2="90" y2="14" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></line>
+<g class="ani a-swing"><line x1="65" y1="14" x2="65" y2="98" stroke="#FFFFFF" stroke-width="2"></line><circle cx="65" cy="98" r="11" fill="#9EC0EC"></circle></g>
+</svg>
+<span style="display: block">
+<span style="display: block; font-family: Newsreader, Georgia, serif; font-size: 36px; line-height: 1.05">{{t.proj}}</span>
+<span style="display: block; margin-top: 10px; font-size: 15px; color: #DCE6F6">{{t.projSub}}</span>
+<span data-lock-hide style="display: block; margin-top: 20px; font-size: 15px; font-weight: 500">{{t.explore}} <span class="arrow" aria-hidden="true">→</span></span>
+</span>
+</a>
+
+</nav>
+
+<footer style="display: flex; justify-content: flex-end; gap: 20px; padding: 14px 0 18px; border-top: 1px solid rgba(29,29,27,.1); font-size: 13px">
+<a href="https://github.com/LukasSchreyoegg" style="text-decoration: underline">GitHub</a>
+<a href="mailto:lukas.schreyoegg@tum.de" style="text-decoration: underline">lukas.schreyoegg@tum.de</a>
+</footer>
+
+</div>
+</div>
+</template>
+<div id="dc-root"></div>
+<noscript><p style="font-family:system-ui,sans-serif;padding:24px">This site needs JavaScript. Contact: <a href="mailto:lukas.schreyoegg@tum.de">lukas.schreyoegg@tum.de</a></p></noscript>
+<script src="config.js"></script>
+<script src="dc.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const de = (this.state.lang || 'en') === 'de';
+    const hov = this.state.hov || null;
+    const t = de ? {
+      hi: "Hallo, ich bin Lukas.",
+      p1: "Ich studiere Physik, weil ich gern verstehe, wie Dinge funktionieren, und nicht nur, dass sie funktionieren.",
+      p2: "Dazu bringe ich Erfahrung aus der Wirtschaft mit: In Risikomanagement, Immobilien, Wirtschaftsprüfung und kleinen Unternehmen habe ich gelernt, wie Unternehmen über Daten, Risiko und Menschen denken. Jetzt liegt mein voller Fokus auf der Physik.",
+      p3: "Außerhalb der Physik koche ich gern, spiele Padel und Golf und gebe bei Triathlons mein Bestes.",
+      cv: "Lebenslauf", soon: "Bald verfügbar", navLabel: "Bereiche", langLabel: "Sprache auf Englisch umstellen",
+      about: "Über mich", aboutSub: "Wer ich bin, warum ich mache, was ich mache, und wohin ich will.", read: "Lesen",
+      notes: "Notizen", notesSub: "Semester 1 und 2 für Erst- und Zweitsemester. Intuition zuerst.", openN: "Öffnen",
+      proj: "Projekte", projSub: "Simulatoren, Visualisierungen, Experimente und die Fragen, mit denen alles anfing.", explore: "Entdecken"
+    } : {
+      hi: "Hi, I’m Lukas.",
+      p1: "I study physics because I love understanding how things work, not just that they do.",
+      p2: "I also bring experience from business: in risk management, real estate, audit and small business, I learned how companies think about data, risk and people. Now my full focus is on physics.",
+      p3: "Outside of physics, I love cooking, padel, golf and doing my best at triathlons.",
+      cv: "CV", soon: "Coming soon", navLabel: "Sections", langLabel: "Switch language to German",
+      about: "About me", aboutSub: "Who I am, why I do what I do, and where I want to go.", read: "Read",
+      notes: "Notes", notesSub: "Semester 1 and 2 for first- and second-year students. Intuition first.", openN: "Open",
+      proj: "Projects", projSub: "Simulators, visualizations, experiments and the questions it all started with.", explore: "Explore"
+    };
+    const soft = { about: '#F8E2D2', notes: '#DDEBDF', proj: '#DCE6F4' };
+    const notesOnline = !!this.props.notesOnline;
+    return {
+      t, notesOnline, notesSoon: !notesOnline,
+      bg: hov ? soft[hov] : (this.props.base ?? '#EEF1F4'),
+      enterAbout: () => this.setState({ hov: 'about' }),
+      enterNotes: () => this.setState({ hov: 'notes' }),
+      enterProj: () => this.setState({ hov: 'proj' }),
+      leave: () => this.setState({ hov: null }),
+      knobLeft: de ? '49px' : '3px',
+      enColor: de ? '#1D1D1B' : '#FFFFFF',
+      deColor: de ? '#FFFFFF' : '#1D1D1B',
+      toggleLang: () => this.setState({ lang: de ? 'en' : 'de' })
+    };
+  }
+}
+DC.mount(Component, {"notesOnline": false, "base": "#EEF1F4"});
+</script>
+</body>
+</html>
