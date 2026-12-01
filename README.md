@@ -8,4 +8,4 @@ Live: https://lukasschreyoegg.github.io
 - `config.js`: switches for sections that are not online yet
 - `dc.js`: small runtime that renders the page templates (language switch, interactive pendulum and sky)
 
-Design and code were created together with Claude (AI).
+I built this together with Claude (Anthropic) as a coding assistant.
